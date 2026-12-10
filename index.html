@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e0e0e" media="(prefers-color-scheme: dark)">
+  <title>TarelX</title>
+  <meta name="description" content="TarelX 的个人索引：AI 工具、桌面应用、像素实验与公开项目足迹。">
+  <link rel="canonical" href="https://tarelx.github.io/">
+  <meta property="og:title" content="TarelX">
+  <meta property="og:site_name" content="TarelX">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tarelx.github.io/">
+  <meta name="twitter:card" content="summary">
+  <meta property="og:description" content="AI 工具、桌面应用、像素实验与公开项目足迹。">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Pixelify+Sans:wght@400;500;600&family=Silkscreen&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">跳到正文</a>
+
+  <main id="content" tabindex="-1">
+
+    <!-- ───────── Home ───────── -->
+    <div class="view home" data-route="">
+      <header class="masthead" data-masthead></header>
+
+      <section class="hero">
+        <div class="hero-text">
+          <figure class="avatar" data-avatar></figure>
+          <p class="eyebrow">A personal index / 个人索引</p>
+          <h1>Hi, I’m TarelX.</h1>
+          <p class="intro">AI 工具、桌面应用，还有像素世界。<br>这里收集我放在 GitHub 上的想法与作品。</p>
+        </div>
+
+        <section class="now" aria-labelledby="now-title">
+          <div class="now-head">
+            <h2 id="now-title">On my desk</h2>
+            <span data-updated></span>
+          </div>
+          <dl class="facts" data-now></dl>
+        </section>
+      </section>
+
+      <figure class="timeline-figure">
+        <div class="figure-head">
+          <span class="fig-label">Timeline</span>
+          <span class="figure-rule" aria-hidden="true"></span>
+          <span class="fig-range">2025 → now</span>
+          <button id="replay" class="replay" type="button" aria-label="重播时间线动画" title="重播">↻</button>
+        </div>
+        <svg id="timeline" viewBox="0 0 900 400" role="group" aria-label="公开项目时间线，从 2025 年到现在。按 Tab 查看项目与细节。"></svg>
+        <ul class="tl-legend" aria-hidden="true">
+          <li><span class="key key-bar pat-1"></span>项目方向</li>
+          <li><span class="key key-tick"></span>仓库起点</li>
+          <li class="tl-hint">轻点图案，看看细节。</li>
+        </ul>
+        <figcaption class="lens" id="lens">
+          <button class="lens-close" type="button" aria-label="关闭详情">×</button>
+          <p class="lens-kicker">Up close / 近看</p>
+          <p class="lens-title">把鼠标移上去，或轻点时间线。</p>
+          <p class="lens-meta">从公开仓库的创建日期出发，串起项目的足迹。</p>
+          <a class="lens-more" href="#/" hidden></a>
+        </figcaption>
+      </figure>
+
+      <nav class="index" aria-label="内容索引">
+        <a href="#/about"><span class="cur" aria-hidden="true">&gt;</span><span class="name">About</span><span class="what">关于这个小站</span></a>
+        <a href="#/projects"><span class="cur" aria-hidden="true">&gt;</span><span class="name">Projects</span><span class="what">想法变成可以打开的仓库</span></a>
+        <a href="#/toolbox"><span class="cur" aria-hidden="true">&gt;</span><span class="name">Toolbox</span><span class="what">代码、界面与连接</span></a>
+        <a href="#/work"><span class="cur" aria-hidden="true">&gt;</span><span class="name">Chapters</span><span class="what">公开项目的时间切片</span></a>
+      </nav>
+
+      <footer class="footer" data-social></footer>
+    </div>
+
+    <!-- ───────── About ───────── -->
+    <div class="view page" data-route="about" hidden>
+      <header class="masthead" data-masthead></header>
+      <p class="eyebrow">A little about me</p>
+      <h1>About / 关于</h1>
+      <div class="prose">
+        <p>你好，我是 TarelX，也在 GitHub 上使用名字 Ti。</p>
+        <p>我的公开仓库里，有 AI 编程工具、桌面应用、小说创作工作台，也有像素军营和养成系桌宠。这个小站是它们的黑白索引。</p>
+        <h2>Code, with a little character.</h2>
+        <p>从 AgentLamp 的状态灯，到 Anvil-Bridge 的工作区连接，再到 PixelCode 的三国武将——不同的项目，不同的交互方式。</p>
+        <h2>在 GitHub 见</h2>
+        <p>项目说明、代码与讨论都在 <a href="https://github.com/TarelX" target="_blank" rel="noopener noreferrer">github.com/TarelX ↗</a>。使用方法和维护状态，请以各仓库的 README 为准。</p>
+        <h2>关于这个页面</h2>
+        <p>黑白、抖动纹理、像素字与一条可点的时间线。设计基于 <a href="https://github.com/xinrui-z/xinrui-z.github.io" target="_blank" rel="noopener noreferrer">Xinrui Zhou 的个人主页</a>，保留 MIT 许可；个人内容与 TX 像素图标已替换。</p>
+      </div>
+      <footer class="footer" data-social></footer>
+    </div>
+
+    <div class="view page wide" data-route="projects" hidden>
+      <header class="masthead" data-masthead></header>
+      <p class="eyebrow">Selected repositories</p>
+      <h1>Projects / 项目</h1>
+      <p class="lede">从公开仓库里选出的六个切片。点开一个，看看它在做什么。</p>
+      <div class="project-list" data-projects></div>
+      <p class="all-projects"><a href="https://github.com/TarelX?tab=repositories" target="_blank" rel="noopener noreferrer">查看全部公开仓库 ↗</a></p>
+      <footer class="footer" data-social></footer>
+    </div>
+    <div class="view page wide" data-route="toolbox" hidden>
+      <header class="masthead" data-masthead></header>
+      <p class="eyebrow">Tools & materials</p>
+      <h1>Toolbox / 工具箱</h1>
+      <p class="lede">公开项目中出现的语言、界面与协议。不列熟练度，只记下使用过的材料。</p>
+      <div class="toolbox-grid" data-toolbox></div>
+      <footer class="footer" data-social></footer>
+    </div>
+
+    <!-- ───────── Chapters ───────── -->
+    <div class="view page" data-route="work" hidden>
+      <header class="masthead" data-masthead></header>
+      <p class="eyebrow">Chapters</p>
+      <h1>Chapters / 足迹</h1>
+      <p class="lede">以公开仓库创建时间为线索，倒序记录。时间线不是个人履历，也不表示项目一直在维护。</p>
+      <div data-chapters></div>
+      <footer class="footer" data-social></footer>
+    </div>
+
+  </main>
+
+  <noscript><div class="page"><h1>TarelX</h1><p>AI 工具、桌面应用、像素实验。</p><p>互动索引需要 JavaScript，也可以直接访问 <a href="https://github.com/TarelX">TarelX 的 GitHub</a> 查看全部项目。</p></div></noscript>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
