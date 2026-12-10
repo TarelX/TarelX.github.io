@@ -256,8 +256,7 @@
         examine(g, () => highlight(lit, g, `项目 · ${span}`, ch.name, `${ch.blurb || ''}${count}`.trim(), ch.more),
           `${ch.name}, ${span}. ${ch.blurb || ''}${leaves.length > 1 ? ` 包含 ${leaves.map(l => l.title).join('、')}。` : ''}`);
 
-        // Details are small ticks above the bar. Pointer users can poke them; keyboard and
-        // screen-reader users get the same list from the chapter itself, so they are not tab stops.
+        // Each dated milestone is available to pointer, keyboard and screen-reader users.
         const gap = leaves.length ? (xe - xs) / leaves.length : 0;
         leaves.forEach((leaf, j) => {
           const date = String(leaf.year || '').replaceAll('.', '-');
@@ -275,8 +274,7 @@
           lit.push(node);
           track(node, `leaf:${ch.key}:${leaf.title}`, 220 + i * 80 + j * 30);
           const show = () => highlight(lit, node, leaf.year || span, leaf.title, leaf.text || '', ch.more);
-          node.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(); });
-          node.addEventListener('click', e => { e.stopPropagation(); show(); });
+          examine(node, show, `${leaf.year || span}: ${leaf.title}. ${leaf.text || ''}`);
         });
       });
 
