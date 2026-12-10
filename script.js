@@ -577,10 +577,15 @@
   const TITLES = { '': SITE.name || 'Home' };
   for (const [key, label] of PAGES) TITLES[key] = `${label} · ${SITE.name}`;
   const views = [...document.querySelectorAll('[data-route]')];
+  for (const view of views) view.querySelector('h1')?.setAttribute('tabindex', '-1');
+  const contentHeading = () => views.find(view => !view.hidden)?.querySelector('h1');
+  document.querySelector('.skip-link')?.addEventListener('click', event => {
+    event.preventDefault(); // Keep the active route in the URL and browser history.
+    contentHeading()?.focus();
+  });
   let first = true;
   function route() {
     const hash = location.hash;
-    if (hash && hash !== '#' && !hash.startsWith('#/')) return; // in-page anchors such as the skip link
     let name = hash.replace(/^#\/?/, '').replace(/\/$/, '');
     if (!(name in TITLES)) name = '';
     for (const v of views) v.hidden = v.dataset.route !== name;
@@ -591,7 +596,7 @@
     if (name === '') timeline.show(); else timeline.reset();
     if (!first) {
       window.scrollTo(0, 0);
-      document.getElementById('content').focus({ preventScroll: true });
+      contentHeading()?.focus({ preventScroll: true });
     }
     first = false;
   }
