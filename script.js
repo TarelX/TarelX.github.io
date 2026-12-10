@@ -144,7 +144,11 @@
       node.addEventListener('blur', e => { if (!lens.contains(e.relatedTarget)) clear(); });
       node.addEventListener('click', show);
       node.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(); }
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          show();
+          if (!lensMore.hidden) lensMore.focus({ preventScroll: true });
+        }
       });
     }
 
@@ -336,9 +340,9 @@
     }
 
     /* Wiring that survives rebuilds */
-    const offTimeline = n => !svg.contains(n) && !lens.contains(n);
-    svg.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && offTimeline(e.relatedTarget)) clear(); });
-    lens.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && offTimeline(e.relatedTarget)) clear(); });
+    const figure = svg.closest('.timeline-figure');
+    const offTimeline = n => !figure.contains(n);
+    figure.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && offTimeline(e.relatedTarget)) clear(); });
     lensMore.addEventListener('blur', e => { if (offTimeline(e.relatedTarget)) clear(); });
     svg.addEventListener('keydown', e => {
       if (e.key === 'Escape') { clear(); document.activeElement?.blur?.(); }
